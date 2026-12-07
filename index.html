@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KRYPT AUDIO LAB — Мрачный саунд-дизайн, биты и лицензирование</title>
+    <meta
+      name="description"
+      content="Dark brutalism beatmaker & sound design studio showcase with embedded Web Audio synthesizer player, RUB licensing, and Telegram order constructor."
+    />
+    <meta property="og:title" content="KRYPT AUDIO LAB" />
+    <meta
+      property="og:description"
+      content="Dark brutalism beatmaker & sound design studio showcase with embedded Web Audio synthesizer player, RUB licensing, and Telegram order constructor."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#060608" />
+
+    <!-- Google Fonts with full Cyrillic support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./script.js"></script>
+  </head>
+  <body>
+    <!-- Background Engineering Grid & Procedural SVG Film Grain -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <svg class="grain-overlay" aria-hidden="true" width="100%" height="100%">
+      <filter id="krypt-film-grain">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.82"
+          numOctaves="3"
+          stitchTiles="stitch"
+        />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#krypt-film-grain)" />
+    </svg>
+
+    <!-- Sticky Header -->
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a href="#hero" class="brand-lockup" aria-label="KRYPT AUDIO LAB — На главную">
+          <span class="brand-title" id="brand-logo-text">KRYPT // AUDIO LAB</span>
+          <span class="status-indicator" title="Открыт к новым проектам и кастомным заказам">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-text" id="brand-status-text">AVAILABLE FOR WORK</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Основная навигация">
+          <a href="#beats" class="nav-link"><span class="nav-idx">[01]</span> БИТЫ</a>
+          <a href="#licenses" class="nav-link"><span class="nav-idx">[02]</span> ЛИЦЕНЗИИ</a>
+          <a href="#contact" class="nav-link"><span class="nav-idx">[03]</span> КОНТАКТ</a>
+        </nav>
+
+        <a
+          href="#contact"
+          id="header-telegram-btn"
+          class="btn btn-acid btn-magnetic header-cta"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>TELEGRAM</span>
+          <span class="arrow-icon" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero + Flagship Embedded Audio Player -->
+      <section class="hero-section" id="hero">
+        <div class="container hero-grid">
+          <div class="hero-statement reveal-block is-visible">
+            <p class="hero-kicker">UNDERGROUND PRODUCTION · SOUND DESIGN · MIX &amp; MASTER</p>
+            <h1 class="hero-title" id="hero-headline">
+              МРАЧНЫЙ ЗВУК.<br />
+              <span class="text-acid">ПЛОТНЫЙ БАС.</span><br />
+              БЕЗ КОМПРОМИССОВ.
+            </h1>
+            <p class="hero-lead" id="hero-subheadline">
+              Агрессивные 808-е, индустриальные текстуры и кинематографичный саунд-дизайн под ключ
+              для артистов, видеоигр и визуальных проектов. Запустите плеер справа — грув
+              синтезируется в реальном времени.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#beats" class="btn btn-acid btn-magnetic">
+                <span>СЛУШАТЬ КАТАЛОГ</span>
+                <span class="arrow-icon" aria-hidden="true">↓</span>
+              </a>
+              <a href="#contact" class="btn btn-outline">
+                <span>ЗАКАЗАТЬ КАСТОМ</span>
+                <span class="arrow-icon" aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="hero-specs" aria-label="Технические параметры студии">
+              <span>24-BIT WAV + STEMS</span>
+              <span class="sep" aria-hidden="true">/</span>
+              <span>БЫСТРАЯ ПЕРЕДАЧА ПРАВ</span>
+              <span class="sep" aria-hidden="true">/</span>
+              <span>СВОЙ WEB AUDIO СИНТЕЗАТОР</span>
+            </div>
+          </div>
+
+          <!-- Custom Flagship 4-Beat Player -->
+          <div class="hero-player reveal-block is-visible" id="hero-player" aria-label="Главный аудиоплеер">
+            <div class="player-topbar">
+              <div class="player-active-info">
+                <div class="player-meta-line">
+                  <span class="mono-tag" id="player-track-code">TRK_01</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span id="player-track-genre">Dark Trap / 808</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span class="tabular-nums" id="player-track-bpm">142 BPM</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span id="player-track-key">F#m</span>
+                </div>
+                <h2 class="player-track-title" id="player-track-title">DARK MATTER</h2>
+              </div>
+
+              <button
+                type="button"
+                id="player-take-beat-btn"
+                class="btn btn-acid-sm"
+                title="Перейти к оформлению заявки на активный бит"
+              >
+                ВЗЯТЬ ЭТОТ БИТ
+              </button>
+            </div>
+
+            <!-- Combined Spectrum + Oscilloscope Canvas -->
+            <div class="visualizer-frame">
+              <canvas id="visualizer-canvas" aria-label="Визуализатор спектра и осциллограф"></canvas>
+              <div class="visualizer-hud">
+                <span class="hud-label" id="player-engine-label">WEB AUDIO SYNTH // STANDBY</span>
+                <span class="hud-label tabular-nums" id="player-peak-label">SPECTRUM + OSC</span>
+              </div>
+            </div>
+
+            <!-- Interactive Seek Bar -->
+            <div class="player-seek-row">
+              <span class="timecode tabular-nums" id="player-time-current">00:00</span>
+              <div
+                class="seek-bar"
+                id="player-seek-bar"
+                role="slider"
+                tabindex="0"
+                aria-label="Перемотка трека"
+                aria-valuemin="0"
+                aria-valuemax="90"
+                aria-valuenow="0"
+              >
+                <div class="seek-track">
+                  <div class="seek-fill" id="player-seek-fill"></div>
+                </div>
+                <div class="seek-thumb" id="player-seek-thumb"></div>
+              </div>
+              <span class="timecode tabular-nums" id="player-time-total">01:30</span>
+            </div>
+
+            <!-- Transport & Volume Controls -->
+            <div class="player-controls-row">
+              <div class="transport-group">
+                <button
+                  type="button"
+                  id="btn-prev"
+                  class="icon-btn"
+                  aria-label="Предыдущий бит"
+                  title="Предыдущий бит"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  id="btn-play-pause"
+                  class="play-btn"
+                  aria-label="Воспроизвести или поставить на паузу"
+                >
+                  <svg
+                    id="icon-play"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                  <svg
+                    id="icon-pause"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    hidden
+                  >
+                    <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+                  </svg>
+                  <span id="play-btn-label">PLAY</span>
+                </button>
+
+                <button
+                  type="button"
+                  id="btn-next"
+                  class="icon-btn"
+                  aria-label="Следующий бит"
+                  title="Следующий бит"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="volume-group">
+                <button
+                  type="button"
+                  id="btn-mute"
+                  class="icon-btn icon-btn-sm"
+                  aria-label="Отключить или включить звук"
+                  title="Громкость"
+                >
+                  <svg
+                    id="icon-vol-on"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                  </svg>
+                  <svg
+                    id="icon-vol-off"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                    hidden
+                  >
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <line x1="23" y1="9" x2="17" y2="15" />
+                    <line x1="17" y1="9" x2="23" y2="15" />
+                  </svg>
+                </button>
+                <input
+                  type="range"
+                  id="volume-slider"
+                  class="volume-slider"
+                  min="0"
+                  max="100"
+                  value="80"
+                  aria-label="Уровень громкости"
+                />
+                <span class="vol-value tabular-nums" id="volume-readout">80%</span>
+              </div>
+            </div>
+
+            <!-- 4-Track Playlist Selector -->
+            <div class="player-playlist" id="player-playlist" role="listbox" aria-label="Плейлист битов"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2x2 Beat Catalog Section -->
+      <section class="section-block" id="beats">
+        <div class="container">
+          <header class="section-head reveal-block">
+            <div class="section-head-main">
+              <p class="section-index">01. КАТАЛОГ БИТОВ</p>
+              <h2 class="section-title">ИНДУСТРИАЛЬНЫЕ РЕЛИЗЫ</h2>
+            </div>
+            <p class="section-desc">
+              Четыре авторские работы с выверенным низом и запасом хэдрума под вокал. Нажмите
+              «Слушать», чтобы мгновенно переключить плеер на нужный грув.
+            </p>
+          </header>
+
+          <div class="beats-grid" id="beats-grid"></div>
+        </div>
+      </section>
+
+      <!-- Licensing & Pricing Section (4 RUB Cards) -->
+      <section class="section-block section-surface" id="licenses">
+        <div class="container">
+          <header class="section-head reveal-block">
+            <div class="section-head-main">
+              <p class="section-index">02. ЛИЦЕНЗИИ И ВЫКУП</p>
+              <h2 class="section-title">ТАРИФЫ В РУБЛЯХ</h2>
+            </div>
+            <p class="section-desc">
+              Фиксированные условия без скрытых роялти на старте. При выборе тарифа выбранный бит
+              автоматически подставится в форму заявки.
+            </p>
+          </header>
+
+          <div class="licenses-grid" id="licenses-grid"></div>
+        </div>
+      </section>
+
+      <!-- Telegram Order Builder Section -->
+      <section class="section-block" id="contact">
+        <div class="container">
+          <header class="section-head reveal-block">
+            <div class="section-head-main">
+              <p class="section-index">03. БЫСТРАЯ СВЯЗЬ</p>
+              <h2 class="section-title">ОФОРМИТЬ В TELEGRAM</h2>
+            </div>
+            <p class="section-desc">
+              Соберите параметры заказа за 15 секунд. Сформированная заявка сразу откроется в
+              диалоге Telegram — без длинных брифов и ожиданий.
+            </p>
+          </header>
+
+          <div class="order-layout reveal-block">
+            <!-- Left: Interactive Form -->
+            <form class="order-form" id="order-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" id="label-beat-select">01 / ВЫБЕРИТЕ БИТ ИЛИ УСЛУГУ</label>
+                <div class="selector-grid" id="order-beat-options" role="radiogroup" aria-labelledby="label-beat-select"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" id="label-license-select">02 / ТИП ЛИЦЕНЗИИ</label>
+                <div class="selector-grid selector-grid-2" id="order-license-options" role="radiogroup" aria-labelledby="label-license-select"></div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="artist-input">03 / НИКНЕЙМ АРТИСТА ИЛИ ПРОЕКТ *</label>
+                  <input
+                    type="text"
+                    id="artist-input"
+                    class="text-input"
+                    placeholder="Например: KILLA V / Студия Ночь"
+                    autocomplete="name"
+                    required
+                  />
+                  <p class="field-error" id="artist-error" role="alert" hidden>
+                    Укажите никнейм или название проекта перед отправкой.
+                  </p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="notes-input">04 / КОММЕНТАРИЙ ИЛИ РЕФЕРЕНС (ОПЦИОНАЛЬНО)</label>
+                <textarea
+                  id="notes-input"
+                  class="text-input textarea-input"
+                  rows="3"
+                  placeholder="Сроки, пожелания по аранжировке, нужна ли нарезка под Reels/клип..."
+                ></textarea>
+              </div>
+            </form>
+
+            <!-- Right: Live Message Ticket & Telegram Dispatch -->
+            <aside class="order-summary" aria-label="Предпросмотр заявки">
+              <div class="summary-header">
+                <span class="mono-tag">ORDER_TICKET</span>
+                <span class="summary-price tabular-nums" id="summary-price">4 900 ₽</span>
+              </div>
+
+              <div class="summary-meta">
+                <div class="summary-row">
+                  <span class="summary-key">Трек / задача</span>
+                  <span class="summary-val" id="summary-beat">DARK MATTER (142 BPM)</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-key">Лицензия</span>
+                  <span class="summary-val" id="summary-license">WAV + STEMS</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-key">Формат</span>
+                  <span class="summary-val" id="summary-format">WAV 24-bit + Дорожки</span>
+                </div>
+              </div>
+
+              <div class="preview-box">
+                <span class="preview-label">ТЕКСТ СООБЩЕНИЯ В TELEGRAM:</span>
+                <pre class="message-preview" id="message-preview"></pre>
+              </div>
+
+              <div class="summary-actions">
+                <button type="button" id="btn-send-telegram" class="btn btn-acid btn-magnetic btn-full">
+                  <span>ОТПРАВИТЬ В TELEGRAM</span>
+                  <span class="arrow-icon" aria-hidden="true">↗</span>
+                </button>
+                <button type="button" id="btn-copy-order" class="btn btn-outline btn-full">
+                  <span>СКОПИРОВАТЬ ТЕКСТ ЗАЯВКИ</span>
+                </button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimalist Brutal Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-left">
+          <span class="footer-brand" id="footer-brand">KRYPT AUDIO LAB</span>
+          <span class="footer-copy">© <span id="footer-year">2026</span> ALL RIGHTS RESERVED // MASTERED IN DARKNESS</span>
+        </div>
+
+        <nav class="footer-links" id="footer-links" aria-label="Социальные сети и площадки"></nav>
+
+        <button type="button" id="btn-scroll-top" class="btn-top" aria-label="Вернуться наверх">
+          Наверх ↑
+        </button>
+      </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+      <span class="toast-indicator" aria-hidden="true"></span>
+      <span id="toast-message">Скопировано в буфер обмена</span>
+    </div>
+  </body>
+</html>

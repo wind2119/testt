@@ -1,0 +1,6 @@
+{
+  "name": "KRYPT AUDIO LAB",
+  "description": "Dark brutalism beatmaker & sound design studio showcase with embedded Web Audio synthesizer player, RUB licensing, and Telegram order constructor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
